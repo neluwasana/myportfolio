@@ -1,0 +1,54 @@
+/* ── Base Reset & Typography ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  /* scroll-behavior: smooth removed — conflicts with Lenis smooth scroll */
+  scroll-behavior: auto;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom selection & scrollbar matched to Royal Blue & Indigo portfolio theme */
+::selection {
+  background: rgba(59, 130, 246, 0.3);
+  color: #60a5fa;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #090d16;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #3b82f6 0%, #6366f1 100%);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #60a5fa 0%, #818cf8 100%);
+}
+
+/**
+ * When scrolling, tell the browser to pause CSS animations on floating icons.
+ * This targets Framer Motion's generated animation-play-state.
+ * Zero JS cost — runs entirely on the GPU compositor thread.
+ */
+html.is-scrolling .floating-icon-wrapper * {
+  animation-play-state: paused !important;
+}
