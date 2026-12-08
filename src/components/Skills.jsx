@@ -1,4 +1,3 @@
-import React from 'react';
 import { Box, Container, Typography, Card, CardContent, Chip, useTheme } from '@mui/material';
 import { motion } from 'framer-motion';
 import { Icon } from '@iconify/react';
@@ -61,7 +60,7 @@ const chipVariants = {
 const Skills = () => {
   const theme = useTheme();
   return (
-    <Box sx={{ py: 10, bgcolor: theme.palette.mode === 'dark' ? 'rgba(17, 24, 39, 0.42)' : 'rgba(241, 245, 249, 0.55)' }}>
+    <Box sx={{ py: { xs: 6, sm: 8, md: 10 }, bgcolor: theme.palette.mode === 'dark' ? 'rgba(17, 24, 39, 0.42)' : 'rgba(241, 245, 249, 0.55)' }}>
       <Container maxWidth="lg">
 
         {/* Animated Section Header */}
@@ -71,12 +70,12 @@ const Skills = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-80px' }}
-          sx={{ mb: 8, textAlign: 'center' }}
+          sx={{ mb: { xs: 4, md: 8 }, px: { xs: 0.5, sm: 0 }, textAlign: 'center' }}
         >
           <Typography variant="body2" sx={{ color: 'primary.main', fontWeight: 600, letterSpacing: '2px', textTransform: 'uppercase', mb: 2 }}>
             My Toolkit
           </Typography>
-          <Typography variant="h2" sx={{ fontSize: { xs: '2.2rem', sm: '2.8rem', md: '3.5rem' }, mb: 2 }}>
+          <Typography variant="h2" sx={{ fontSize: { xs: '1.85rem', sm: '2.6rem', md: '3.5rem' }, mb: 2 }}>
             Technologies &amp;{' '}
             <Box
               component="span"
@@ -89,7 +88,7 @@ const Skills = () => {
               Skills
             </Box>
           </Typography>
-          <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: '680px', mx: 'auto', fontSize: '1.1rem' }}>
+          <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: '680px', mx: 'auto', fontSize: { xs: '0.95rem', sm: '1.05rem', md: '1.1rem' } }}>
             Enterprise full-stack technologies, frameworks, databases, and core computer science principles I use to architect scalable production platforms.
           </Typography>
         </Box>
@@ -102,11 +101,12 @@ const Skills = () => {
           whileInView="visible"
           viewport={{ once: true, margin: '-80px' }}
           sx={{
-            display: 'flex',
+            display: { xs: 'grid', sm: 'flex' },
+            gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', sm: 'none' },
             flexWrap: 'wrap',
             justifyContent: 'center',
-            gap: 3,
-            mb: 8,
+            gap: { xs: 1.5, sm: 2.5, md: 3 },
+            mb: { xs: 5, md: 8 },
             perspective: '900px',
           }}
         >
@@ -116,11 +116,13 @@ const Skills = () => {
               variants={coreCardVariants}
               whileHover={{ y: -10, scale: 1.04 }}
               transition={{ type: 'spring', stiffness: 320, damping: 18 }}
+              style={{ minWidth: 0 }}
             >
               <Card
                 sx={{
-                  width: { xs: 130, sm: 150, md: 165 },
-                  height: { xs: 130, sm: 150, md: 165 },
+                  width: { xs: '100%', sm: 150, md: 165 },
+                  maxWidth: { xs: 'none', sm: 165 },
+                  height: { xs: 112, sm: 150, md: 165 },
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
@@ -157,8 +159,8 @@ const Skills = () => {
           <Box
             sx={{
               display: 'grid',
-              gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
-              gap: 3,
+              gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'repeat(2, minmax(0, 1fr))' },
+              gap: { xs: 2, sm: 3 },
               maxWidth: '1050px',
               mx: 'auto',
             }}
@@ -171,12 +173,12 @@ const Skills = () => {
                 whileInView="visible"
                 viewport={{ once: true, margin: '-60px' }}
                 whileHover={{ y: -5 }}
-                style={{ height: '100%' }}
+                style={{ height: '100%', minWidth: 0 }}
               >
                 <Card
                   sx={{
                     height: '100%',
-                    p: { xs: 2.5, sm: 3.5 },
+                    p: { xs: 2.25, sm: 3.5 },
                     borderRadius: '20px',
                     display: 'flex',
                     flexDirection: 'column',
@@ -215,7 +217,7 @@ const Skills = () => {
                   {/* Category Skills Chips */}
                   <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.2 }}>
                     {category.skills.map((item) => (
-                      <motion.div key={item.name} variants={chipVariants} whileHover={{ scale: 1.05, y: -2 }}>
+                      <motion.div key={item.name} variants={chipVariants} whileHover={{ scale: 1.05, y: -2 }} style={{ maxWidth: '100%' }}>
                         <Chip
                           icon={
                             <Box sx={{ display: 'flex', alignItems: 'center', pl: 0.8, color: 'primary.main' }}>

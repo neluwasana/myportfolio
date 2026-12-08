@@ -1,4 +1,3 @@
-import React from 'react';
 import { Box, Container, Typography, IconButton, Divider, useTheme } from '@mui/material';
 import { motion } from 'framer-motion';
 import { Icon } from '@iconify/react';
@@ -20,8 +19,8 @@ const Footer = () => {
     <Box
       component="footer"
       sx={{
-        py: 5,
-        mt: 4,
+        py: { xs: 4, md: 5 },
+        mt: { xs: 2, md: 4 },
         borderTop: theme.palette.mode === 'dark' ? '1px solid rgba(255,255,255,0.06)' : '1px solid rgba(0,0,0,0.06)',
         bgcolor: theme.palette.mode === 'dark' ? 'rgba(15, 23, 42, 0.6)' : 'rgba(255, 255, 255, 0.8)',
         backdropFilter: 'blur(12px)',
@@ -73,8 +72,8 @@ const Footer = () => {
         <Divider sx={{ borderColor: theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)', mb: 3 }} />
 
         {/* Copyright */}
-        <Box sx={{ textAlign: 'center' }}>
-          <Typography variant="body2" sx={{ color: 'text.secondary', letterSpacing: '0.5px' }}>
+        <Box sx={{ textAlign: 'center', px: 1 }}>
+          <Typography variant="body2" sx={{ color: 'text.secondary', letterSpacing: '0.5px', fontSize: { xs: '0.82rem', sm: '0.875rem' } }}>
             © {year}{' '}
             <Box component="span" sx={{ color: 'primary.main', fontWeight: 700 }}>
               {name}

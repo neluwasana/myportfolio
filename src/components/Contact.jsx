@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
 import { Box, Container, Typography, TextField, Button, useTheme } from '@mui/material';
 import { motion } from 'framer-motion';
@@ -103,19 +103,19 @@ const Contact = () => {
   ];
 
   return (
-    <Box sx={{ py: { xs: 0, md: 0 }, position: 'relative' }}>
+    <Box sx={{ py: { xs: 6, sm: 8, md: 10 }, position: 'relative' }}>
       <Container maxWidth="lg">
         <motion.div variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-100px' }}>
 
           {/* ── Section Header ── */}
-          <Box sx={{ mb: 6, textAlign: 'center' }}>
+          <Box sx={{ mb: { xs: 4, md: 6 }, textAlign: 'center' }}>
             <motion.div variants={itemVariants}>
               <Typography variant="body2" sx={{ color: 'primary.main', fontWeight: 600, letterSpacing: '2px', textTransform: 'uppercase', mb: 2 }}>
                 Get In Touch
               </Typography>
             </motion.div>
             <motion.div variants={itemVariants}>
-              <Typography variant="h2" sx={{ fontWeight: 800, mb: 3 }}>
+              <Typography variant="h2" sx={{ fontWeight: 800, mb: { xs: 2, md: 3 }, fontSize: { xs: '1.85rem', sm: '2.6rem', md: '3.5rem' }, lineHeight: 1.2 }}>
                 Let's Work{' '}
                 <Box
                   component="span"
@@ -130,7 +130,7 @@ const Contact = () => {
               </Typography>
             </motion.div>
             <motion.div variants={itemVariants}>
-              <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: '600px', mx: 'auto' }}>
+              <Typography variant="body1" sx={{ color: 'text.secondary', maxWidth: '600px', mx: 'auto', fontSize: { xs: '0.95rem', sm: '1rem' } }}>
                 Have a project in mind, looking for a developer, or just want to say hi?
                 Feel free to reach out — I'm always open to new opportunities.
               </Typography>
@@ -143,9 +143,9 @@ const Contact = () => {
             variants={bentoGridVariants}
             sx={{
               display: 'grid',
-              gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr', md: '1fr 1fr 1fr' },
-              gap: 2,
-              mb: 4,
+              gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: 'repeat(2, minmax(0, 1fr))', md: 'repeat(3, minmax(0, 1fr))' },
+              gap: { xs: 1.5, sm: 2 },
+              mb: { xs: 3, sm: 4 },
             }}
           >
             {contactLinks.map(({ icon, label, value, href }) => (
@@ -162,8 +162,10 @@ const Contact = () => {
                 sx={{
                   display: 'flex',
                   alignItems: 'center',
-                  gap: 2,
-                  p: 2.5,
+                  gap: { xs: 1.5, sm: 2 },
+                  p: { xs: 2, sm: 2.5 },
+                  minWidth: 0,
+                  overflow: 'hidden',
                   borderRadius: '16px',
                   bgcolor: theme.palette.mode === 'dark' ? 'rgba(15, 23, 42, 0.5)' : 'rgba(255, 255, 255, 0.8)',
                   border: theme.palette.mode === 'dark' ? '1px solid rgba(255,255,255,0.06)' : '1px solid rgba(0,0,0,0.06)',
@@ -204,16 +206,16 @@ const Contact = () => {
           {/* ── Full-width Contact Form ── */}
           <motion.div variants={itemVariants}>
             <Box ref={form} onSubmit={sendEmail} component="form" sx={{
-              p: { xs: 3, sm: 5 },
-              borderRadius: '24px',
+              p: { xs: 2.25, sm: 4, md: 5 },
+              borderRadius: { xs: '18px', sm: '24px' },
               bgcolor: theme.palette.mode === 'dark' ? 'rgba(15, 23, 42, 0.6)' : 'rgba(255, 255, 255, 0.6)',
               border: theme.palette.mode === 'dark' ? '1px solid rgba(255,255,255,0.05)' : '1px solid rgba(0,0,0,0.05)',
               boxShadow: theme.palette.mode === 'dark' ? '0 20px 40px rgba(0,0,0,0.2)' : '0 20px 40px rgba(0,0,0,0.05)',
             }}>
               <Box sx={{
                 display: 'grid',
-                gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
-                gap: 2,
+                gridTemplateColumns: { xs: 'minmax(0, 1fr)', sm: 'repeat(2, minmax(0, 1fr))' },
+                gap: { xs: 1.75, sm: 2 },
               }}>
                 {/* Row 1 */}
                 <TextField required name="first_name" label="FIRST NAME"    variant="outlined" sx={textFieldSx} />
@@ -249,10 +251,10 @@ const Contact = () => {
                     color={submitStatus === 'success' ? 'success' : submitStatus === 'error' ? 'error' : 'primary'}
                     size="large"
                     sx={{
-                      py: 1.8,
+                      py: { xs: 1.5, sm: 1.8 },
                       borderRadius: '12px',
                       fontWeight: 700,
-                      fontSize: '1rem',
+                      fontSize: { xs: '0.95rem', sm: '1rem' },
                       letterSpacing: '2px',
                       transition: 'all 0.3s ease'
                     }}

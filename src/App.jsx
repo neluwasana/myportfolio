@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Box, CircularProgress } from '@mui/material';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import Navbar from './components/Navbar';
@@ -44,8 +44,9 @@ function App() {
           aria-hidden="true"
           sx={{
             position: 'fixed',
-            top: 0, left: 0,
-            width: '100vw', height: '100vh',
+            inset: 0,
+            width: '100%',
+            height: '100%',
             zIndex: 0, pointerEvents: 'none',
             overflow: 'hidden',
           }}
@@ -55,7 +56,8 @@ function App() {
             style={{ y: orb1Y }}
             sx={{
               position: 'absolute', top: '-15%', right: '-10%',
-              width: '55vw', height: '55vw',
+              width: { xs: '75vw', sm: '60vw', md: '55vw' },
+              height: { xs: '75vw', sm: '60vw', md: '55vw' },
               borderRadius: '50%',
               background: 'radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 68%)',
               willChange: 'transform',
@@ -66,7 +68,8 @@ function App() {
             style={{ y: orb2Y }}
             sx={{
               position: 'absolute', top: '35%', left: '-15%',
-              width: '65vw', height: '65vw',
+              width: { xs: '85vw', sm: '70vw', md: '65vw' },
+              height: { xs: '85vw', sm: '70vw', md: '65vw' },
               borderRadius: '50%',
               background: 'radial-gradient(circle, rgba(99,102,241,0.11) 0%, transparent 68%)',
               willChange: 'transform',

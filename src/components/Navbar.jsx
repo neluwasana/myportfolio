@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useContext, useRef } from 'react';
-import { Box, Container, Typography, Button, IconButton, Collapse, useTheme } from '@mui/material';
+import { useState, useEffect, useContext, useRef } from 'react';
+import { Box, Container, Typography, Button, IconButton, Collapse } from '@mui/material';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import { Icon } from '@iconify/react';
 import { portfolioData } from '../utils/data';
@@ -14,7 +14,6 @@ const Navbar = () => {
   const isClickScrolling = useRef(false);
   const clickScrollTimer = useRef(null);
   const { mode, toggleTheme } = useContext(ThemeContext);
-  const theme = useTheme();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 120,
@@ -51,14 +50,25 @@ const Navbar = () => {
     window.addEventListener('scroll', handleScroll, { passive: true });
     
     const resizeObserver = new ResizeObserver(() => {
+      if (window.innerWidth >= 900) {
+        setMobileMenuOpen(false);
+      }
       handleScroll();
     });
     resizeObserver.observe(document.documentElement);
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
 
     handleScroll(); // Call once on mount to set initial state
     
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('keydown', handleKeyDown);
       resizeObserver.disconnect();
       if (clickScrollTimer.current) clearTimeout(clickScrollTimer.current);
     };
@@ -70,7 +80,7 @@ const Navbar = () => {
     const element = document.getElementById(item.toLowerCase());
     if (!element) return;
 
-    const offset = -80; // Height of the fixed navbar
+    const offset = window.innerWidth < 900 ? -68 : -80; // Height of the fixed navbar
 
     // Lock scroll-spy briefly while smooth scrolling to the clicked target
     isClickScrolling.current = true;
@@ -110,7 +120,7 @@ const Navbar = () => {
         bgcolor: mode === 'dark' ? 'rgba(9, 13, 22, 0.84)' : 'rgba(255, 255, 255, 0.88)',
       }}
     >
-      <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3 } }}>
+      <Container maxWidth="lg" sx={{ px: { xs: 1.25, sm: 2, md: 3 } }}>
         {/* Main toolbar row */}
         <Box
           sx={{
@@ -138,9 +148,9 @@ const Navbar = () => {
               src={profileImg}
               alt="Nelu Wasana profile"
               sx={{
-                width: { xs: 40, sm: 44, md: 48 },
-                height: { xs: 40, sm: 44, md: 48 },
-                minWidth: { xs: 40, sm: 44, md: 48 },
+                width: { xs: 36, sm: 44, md: 48 },
+                height: { xs: 36, sm: 44, md: 48 },
+                minWidth: { xs: 36, sm: 44, md: 48 },
                 borderRadius: '50%',
                 objectFit: 'cover',
                 objectPosition: 'center top',
@@ -153,11 +163,12 @@ const Navbar = () => {
               variant="h5"
               sx={{
                 fontWeight: 800,
-                fontSize: { sm: '1.2rem', md: '1.45rem' },
+                fontSize: { xs: '1rem', sm: '1.2rem', md: '1.45rem' },
                 color: 'text.primary',
                 letterSpacing: '-0.5px',
                 whiteSpace: 'nowrap',
-                display: { xs: 'none', sm: 'block' },
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
               }}
             >
               {portfolioData.personalInfo.name}
@@ -262,9 +273,9 @@ const Navbar = () => {
               download="Nelu_Wasana_CV.pdf"
               sx={{
                 borderRadius: '8px',
-                px: { xs: 1.75, sm: 2.5, md: 3 },
-                py: { xs: 0.7, sm: 0.9, md: 1 },
-                fontSize: { xs: '0.82rem', sm: '0.9rem' },
+                px: { xs: 1.15, sm: 2.5, md: 3 },
+                py: { xs: 0.65, sm: 0.9, md: 1 },
+                fontSize: { xs: '0.78rem', sm: '0.9rem' },
                 minWidth: 'auto',
                 whiteSpace: 'nowrap',
               }}
@@ -333,6 +344,37 @@ const Navbar = () => {
                 </Box>
               );
             })}
+            <Box
+              component="a"
+              href={portfolioData.personalInfo.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileMenuOpen(false)}
+              sx={{
+                display: { xs: 'flex', sm: 'none' },
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                px: 2,
+                py: 1.25,
+                mt: 0.5,
+                borderRadius: '10px',
+                textDecoration: 'none',
+                color: 'text.secondary',
+                borderTop: mode === 'dark' ? '1px solid rgba(255,255,255,0.06)' : '1px solid rgba(0,0,0,0.06)',
+                '&:hover': {
+                  bgcolor: 'rgba(59, 130, 246, 0.08)',
+                  color: 'primary.main',
+                },
+              }}
+            >
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+                <Icon icon="mdi:github" width="18" />
+                <Typography variant="body2" sx={{ fontWeight: 500, color: 'inherit' }}>
+                  GitHub Profile
+                </Typography>
+              </Box>
+              <Icon icon="mdi:open-in-new" width="16" />
+            </Box>
           </Box>
         </Collapse>
       </Container>

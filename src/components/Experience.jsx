@@ -1,4 +1,3 @@
-import React from 'react';
 import { Box, Container, Typography, Card, Chip, Stack, useTheme } from '@mui/material';
 import { motion } from 'framer-motion';
 import { Icon } from '@iconify/react';
@@ -79,7 +78,7 @@ const Experience = () => {
   const theme = useTheme();
 
   return (
-    <Box sx={{ py: { xs: 8, md: 12 } }}>
+    <Box sx={{ py: { xs: 6, sm: 8, md: 12 } }}>
       <Container maxWidth="lg">
         <Box sx={{ maxWidth: '980px', mx: 'auto' }}>
 
@@ -90,7 +89,7 @@ const Experience = () => {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: '-80px' }}
-            sx={{ mb: { xs: 6, md: 8 }, textAlign: 'center', px: { xs: 1, sm: 0 } }}
+            sx={{ mb: { xs: 5, md: 8 }, textAlign: 'center', px: { xs: 0.5, sm: 0 } }}
           >
             <Typography
               variant="body2"
@@ -107,7 +106,7 @@ const Experience = () => {
             <Typography
               variant="h2"
               sx={{
-                fontSize: { xs: '2rem', sm: '2.6rem', md: '3.5rem' },
+                fontSize: { xs: '1.85rem', sm: '2.6rem', md: '3.5rem' },
                 lineHeight: 1.2,
                 mb: 2,
               }}
@@ -175,7 +174,7 @@ const Experience = () => {
               </Box>
               <Typography
                 variant="h4"
-                sx={{ fontWeight: 700, fontSize: { xs: '1.35rem', sm: '1.65rem', md: '1.85rem' } }}
+                sx={{ fontWeight: 700, fontSize: { xs: '1.25rem', sm: '1.65rem', md: '1.85rem' } }}
               >
                 Internship Availability
               </Typography>
@@ -436,7 +435,7 @@ const Experience = () => {
               </Box>
               <Typography
                 variant="h4"
-                sx={{ fontWeight: 700, fontSize: { xs: '1.35rem', sm: '1.65rem', md: '1.85rem' } }}
+                sx={{ fontWeight: 700, fontSize: { xs: '1.25rem', sm: '1.65rem', md: '1.85rem' } }}
               >
                 Education &amp; Certifications
               </Typography>
@@ -450,8 +449,8 @@ const Experience = () => {
               viewport={{ once: true, margin: '-60px' }}
               sx={{
                 display: 'grid',
-                gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
-                gap: 3,
+                gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'repeat(2, minmax(0, 1fr))' },
+                gap: { xs: 2, sm: 3 },
               }}
             >
               {portfolioData.education.map((edu) => (
@@ -460,7 +459,7 @@ const Experience = () => {
                   variants={eduCardVariants}
                   whileHover={{ y: -6, scale: 1.01 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-                  style={{ height: '100%' }}
+                  style={{ height: '100%', minWidth: 0 }}
                 >
                   <Card
                     sx={{
@@ -524,7 +523,9 @@ const Experience = () => {
                           label={edu.date}
                           size="small"
                           sx={{
-                            height: 22,
+                            height: 'auto',
+                            minHeight: 22,
+                            maxWidth: '100%',
                             fontSize: '0.75rem',
                             fontWeight: 600,
                             bgcolor: theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)',

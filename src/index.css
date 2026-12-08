@@ -20,8 +20,38 @@ body,
   max-width: 100%;
   min-height: 100vh;
   overflow-x: hidden;
+  position: relative;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+@media (max-width: 599px) {
+  body {
+    font-size: 15px;
+  }
+
+  .MuiContainer-root {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .MuiContainer-root.MuiContainer-disableGutters {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .MuiButton-root {
+    max-width: 100%;
+  }
+
+  .MuiChip-root {
+    max-width: 100%;
+  }
 }
 
 /* Custom selection & scrollbar matched to Royal Blue & Indigo portfolio theme */

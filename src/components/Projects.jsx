@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Box, Container, Grid, Typography, Card, CardMedia, CardContent, Chip, Button, Collapse, useTheme, Pagination } from '@mui/material';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Icon } from '@iconify/react';
@@ -13,11 +13,11 @@ const ProjectCard = ({ project, index }) => {
   const isEven = index % 2 === 0;
 
   return (
-    <Grid item xs={12}>
+    <Grid size={12}>
       <motion.div
-        initial={{ opacity: 0, x: isEven ? -36 : 36, y: 24 }}
-        whileInView={{ opacity: 1, x: 0, y: 0 }}
-        viewport={{ once: true, margin: '-90px' }}
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-80px' }}
         transition={{ duration: 0.7, ease: EASE_OUT_EXPO }}
       >
         <Card 
@@ -28,11 +28,11 @@ const ProjectCard = ({ project, index }) => {
             border: 'none',
             boxShadow: 'none',
             alignItems: 'stretch',
-            gap: { xs: 4, md: 8 }
+            gap: { xs: 2.5, sm: 3.5, md: 8 }
           }}
         >
           {/* Image Side */}
-          <Box sx={{ flex: 1, width: '100%', display: 'flex', flexDirection: 'column', gap: 3, height: '100%' }}>
+          <Box sx={{ flex: 1, width: '100%', minWidth: 0, display: 'flex', flexDirection: 'column', gap: { xs: 2, md: 3 } }}>
             {/* Main Image with Portfolio Theme Tint & Glassmorphic Shine Sweep */}
             <Box
               component={motion.div}
@@ -40,11 +40,12 @@ const ProjectCard = ({ project, index }) => {
               transition={{ type: 'spring', stiffness: 260, damping: 20 }}
               sx={{ 
                 flex: 1,
-                borderRadius: '20px', 
+                borderRadius: { xs: '16px', md: '20px' }, 
                 overflow: 'hidden', 
                 position: 'relative',
-                minHeight: { xs: '200px', md: '250px' },
-                maxHeight: { sm: '300px', md: '350px' },
+                aspectRatio: { xs: '16 / 10', md: 'auto' },
+                minHeight: { xs: '180px', sm: '220px', md: '250px' },
+                maxHeight: { xs: '240px', sm: '300px', md: '350px' },
                 border: theme.palette.mode === 'dark' ? '1px solid rgba(6, 182, 212, 0.18)' : '1px solid rgba(6, 182, 212, 0.22)',
                 boxShadow: theme.palette.mode === 'dark' ? '0 16px 36px -12px rgba(0,0,0,0.45)' : '0 16px 36px -12px rgba(6, 182, 212, 0.12)',
                 '&::before': {
@@ -107,11 +108,12 @@ const ProjectCard = ({ project, index }) => {
                   transition={{ duration: 0.4, delay: idx * 0.08, ease: EASE_OUT_EXPO }}
                   sx={{ 
                     flex: 1,
-                    borderRadius: '20px', 
+                    borderRadius: { xs: '16px', md: '20px' }, 
                     overflow: 'hidden', 
                     position: 'relative',
-                    minHeight: { xs: '200px', md: '250px' },
-                    maxHeight: { sm: '300px', md: '350px' },
+                    aspectRatio: { xs: '16 / 10', md: 'auto' },
+                    minHeight: { xs: '180px', sm: '220px', md: '250px' },
+                    maxHeight: { xs: '240px', sm: '300px', md: '350px' },
                     border: theme.palette.mode === 'dark' ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.1)',
                   }}
                 >
@@ -137,7 +139,7 @@ const ProjectCard = ({ project, index }) => {
           </Box>
 
           {/* Content Side */}
-          <Box sx={{ flex: 1, width: '100%', textAlign: { xs: 'center', md: 'left' }, display: 'flex', flexDirection: 'column', height: '100%' }}>
+          <Box sx={{ flex: 1, width: '100%', minWidth: 0, textAlign: { xs: 'center', md: 'left' }, display: 'flex', flexDirection: 'column' }}>
             <CardContent sx={{ p: 0 }}>
               {project.category && (
                 <Typography
@@ -154,16 +156,16 @@ const ProjectCard = ({ project, index }) => {
                   {project.category}
                 </Typography>
               )}
-              <Typography variant="h3" sx={{ mb: 2, fontSize: { xs: '1.85rem', md: '2.25rem' } }}>
+              <Typography variant="h3" sx={{ mb: 2, fontSize: { xs: '1.4rem', sm: '1.85rem', md: '2.25rem' }, lineHeight: 1.25 }}>
                 {project.title}
               </Typography>
               
               <Box
                 sx={{
                   bgcolor: theme.palette.mode === 'dark' ? 'rgba(30, 41, 59, 0.8)' : 'rgba(255, 255, 255, 0.85)',
-                  p: 3,
+                  p: { xs: 2, sm: 3 },
                   borderRadius: '16px',
-                  mb: 3,
+                  mb: { xs: 2.5, md: 3 },
                   border: theme.palette.mode === 'dark' ? '1px solid rgba(255,255,255,0.06)' : '1px solid rgba(0,0,0,0.06)',
                   transition: 'border-color 0.25s ease, box-shadow 0.25s ease',
                   '&:hover': {
@@ -245,11 +247,12 @@ const ProjectCard = ({ project, index }) => {
               </Box>
 
               {/* Tech Stack Chips */}
-              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 4, justifyContent: { xs: 'center', md: 'flex-start' } }}>
+              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: { xs: 2.5, md: 4 }, justifyContent: { xs: 'center', md: 'flex-start' } }}>
                 {project.tech.map((t, i) => (
-                  <motion.div key={i} whileHover={{ scale: 1.06, y: -2 }}>
+                  <motion.div key={i} whileHover={{ scale: 1.06, y: -2 }} style={{ maxWidth: '100%' }}>
                     <Chip 
                       label={t} 
+                      size="small"
                       sx={{ 
                         bgcolor: 'rgba(6, 182, 212, 0.1)', 
                         color: 'primary.main',
@@ -263,12 +266,13 @@ const ProjectCard = ({ project, index }) => {
               </Box>
 
               {/* Action Buttons */}
-              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, justifyContent: { xs: 'center', md: 'flex-start' } }}>
+              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5, justifyContent: { xs: 'center', md: 'flex-start' } }}>
                 {project.liveUrl && project.liveUrl !== 'https://example.com' && (
-                  <Box component={motion.div} whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.97 }}>
+                  <Box component={motion.div} whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.97 }} sx={{ width: { xs: '100%', sm: 'auto' } }}>
                     <Button 
                       variant="contained" 
                       color="primary"
+                      fullWidth
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -280,10 +284,11 @@ const ProjectCard = ({ project, index }) => {
                   </Box>
                 )}
                 {project.githubUrl && (
-                  <Box component={motion.div} whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.97 }}>
+                  <Box component={motion.div} whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.97 }} sx={{ width: { xs: '100%', sm: 'auto' } }}>
                     <Button
                       variant={project.liveUrl && project.liveUrl !== 'https://example.com' ? 'outlined' : 'contained'}
                       color="primary"
+                      fullWidth
                       href={project.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -314,12 +319,12 @@ const Projects = () => {
     setPage(value);
     const element = document.getElementById('projects');
     if (element) {
+      const offset = window.innerWidth < 900 ? -68 : -80;
       if (window.__lenis) {
-        window.__lenis.scrollTo(element, { offset: -80 });
+        window.__lenis.scrollTo(element, { offset });
       } else {
-        const offset = 80;
         const elementPosition = element.getBoundingClientRect().top;
-        const offsetPosition = elementPosition + window.pageYOffset - offset;
+        const offsetPosition = elementPosition + window.pageYOffset + offset;
         window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
       }
     }
@@ -331,7 +336,7 @@ const Projects = () => {
   );
 
   return (
-    <Box sx={{ py: 15 }}>
+    <Box sx={{ py: { xs: 6, sm: 9, md: 14 }, overflow: 'hidden' }}>
       <Container maxWidth="lg">
         
         <Box
@@ -340,12 +345,12 @@ const Projects = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-          sx={{ mb: 10, textAlign: 'center' }}
+          sx={{ mb: { xs: 5, md: 10 }, px: { xs: 0.5, sm: 0 }, textAlign: 'center' }}
         >
           <Typography variant="body2" sx={{ color: 'primary.main', fontWeight: 600, letterSpacing: '2px', textTransform: 'uppercase', mb: 2 }}>
             Featured Work
           </Typography>
-          <Typography variant="h2" sx={{ fontSize: { xs: '2.5rem', md: '3.5rem' }, mb: 2 }}>
+          <Typography variant="h2" sx={{ fontSize: { xs: '1.85rem', sm: '2.6rem', md: '3.5rem' }, mb: 2 }}>
             Latest{' '}
             <Box
               component="span"
@@ -377,13 +382,13 @@ const Projects = () => {
         </AnimatePresence>
 
         {pageCount > 1 && (
-          <Box sx={{ display: 'flex', justifyContent: 'center', mt: 8 }}>
+          <Box sx={{ display: 'flex', justifyContent: 'center', mt: { xs: 5, md: 8 } }}>
             <Pagination 
               count={pageCount} 
               page={page} 
               onChange={handleChange} 
               color="primary"
-              size="large"
+              size="medium"
               sx={{
                 '& .MuiPaginationItem-root': {
                   color: 'text.secondary',
